@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紅斑狼瘡（SLE）衛教專區：溫暖的自我照護</title>
+    <style>
+        /* ==================================== */
+        /* 1. 全域樣式與變數 (Global Styles & Variables) */
+        /* ==================================== */
+        :root {
+            /* 溫暖與專業的色調 */
+            --primary-color: #388E3C; /* 深綠色，專業感 */
+            --secondary-color: #DCEDC8; /* 柔和淺綠色，溫暖與乾淨 */
+            --accent-color: #FFA000; /* 琥珀黃，用於次要重點提醒 */
+            --text-dark: #212121; /* 極深色文字，高對比度 */
+            --text-light: #FFFFFF;
+            --bg-light: #FFFFFF;
+            --bg-cream: #F5F5F5; /* 乾淨且不刺眼的背景色 */
+            --warning-color: #D32F2F; /* 警示紅，用於健康警訊 */
+            --spacing-sm: 15px;
+            --spacing-md: 30px; /* 加大間距 */
+            --spacing-lg: 50px; /* 加大區塊間距 */
+            --border-radius: 10px;
+            
+            /* 字體大小調整，適合長輩閱讀 */
+            --font-base: 18px; 
+            --font-h3: 1.5rem; /* 約 27px */
+            --font-h2: 2.0rem; /* 約 36px */
+            --font-h1: 2.5rem; /* 約 45px */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* 確保滾動平滑，符合單頁式設計 */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: var(--font-base); /* 基礎字體放大 */
+            line-height: 1.8; /* 增強行高，易於掃描 */
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 內容區塊 */
+        .container {
+            max-width: 1000px; 
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        strong {
+            font-weight: 700;
+        }
+
+        /* 標題樣式 */
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h1 {
+            font-size: var(--font-h1);
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: var(--font-h2);
+            color: var(--primary-color);
+            border-bottom: 4px solid var(--primary-color);
+            padding-bottom: 12px;
+            margin-top: var(--spacing-lg);
+        }
+
+        h3 {
+            font-size: var(--font-h3);
+            color: var(--text-dark);
+            margin-top: var(--spacing-md);
+        }
+        
+        p {
+            margin-bottom: 20px;
+        }
+
+        /* ==================================== */
+        /* 2. 導航欄 (Header & Navigation) */
+        /* ==================================== */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 20px 0;
+            position: sticky; /* 固定在頂部 */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            margin-left: 30px;
+            padding: 10px 15px;
+            transition: background-color 0.3s;
+            border-radius: var(--border-radius);
+            font-weight: 400;
+            font-size: 1.1rem; /* 導航文字放大 */
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* ==================================== */
+        /* 3. 主要區塊樣式 (Section Styles) */
+        /* ==================================== */
+        section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .intro {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+        }
+        
+        .intro p {
+            font-size: 1.15rem; /* 簡介文字強調 */
+        }
+
+        /* 資訊卡片區塊 - 2 欄網格 */
+        .info-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .info-card {
+            background-color: var(--bg-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .info-card h4 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* 症狀列表 */
+        .symptom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .symptom-list li {
+            padding: 15px 0; 
+            border-bottom: 1px solid #E0E0E0; 
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .symptom-list li:last-child {
+            border-bottom: none;
+        }
+
+        .symptom-icon {
+            margin-right: 20px;
+            font-size: 1.8rem; 
+            color: var(--warning-color);
+        }
+
+        /* 警示框 */
+        .warning-box {
+            background-color: #FFEBEE; /* 淺紅背景 */
+            border: 3px solid var(--warning-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: var(--spacing-md);
+            font-weight: 700;
+            color: var(--warning-color);
+        }
+        
+        .warning-box h4 {
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        /* 照護原則區塊 */
+        .care-principle {
+            background-color: var(--secondary-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+            border-left: 8px solid var(--primary-color);
+        }
+
+        .care-principle p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+        
+        .key-treatment-note {
+            background-color: #FFFDE7; /* 淺黃色，溫和提醒 */
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 6px;
+        }
+
+        /* 護身符卡片 - Grid 佈局 */
+        .amulet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 適應 300px 寬度 */
+            gap: var(--spacing-md);
+        }
+
+        .amulet-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .amulet-header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .amulet-icon {
+            margin-right: 20px;
+        }
+
+        .amulet-body {
+            padding: 25px;
+        }
+
+        .amulet-body strong {
+            color: var(--primary-color);
+        }
+
+        /* 支持系統列表 */
+        .support-system {
+            list-style: none;
+            padding-left: 0;
+            margin-top: var(--spacing-md);
+        }
+
+        .support-system li {
+            background-color: var(--bg-light);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            border-left: 8px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            font-size: 1.1rem;
+        }
+
+        .support-system-icon {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: var(--primary-color);
+        }
+
+        /* 結尾訊息 */
+        .final-message {
+            background-color: #4CAF50; /* 成功且希望的顏色 */
+            color: var(--text-light);
+            padding: var(--spacing-lg);
+            border-radius: 10px;
+            text-align: center;
+            margin-top: var(--spacing-lg);
+        }
+
+        .final-message h3 {
+            color: var(--text-light);
+            font-size: 2.2rem;
+            line-height: 1.4;
+            margin-bottom: 0;
+        }
+
+        /* ==================================== */
+        /* 4. 響應式調整 (Responsive Design) */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            nav {
+                display: none; /* 手機版隱藏導航選單，專注於內容 */
+            }
+            .container {
+                padding: 0 var(--spacing-sm); /* 縮小手機兩側邊距 */
+            }
+            h1 {
+                font-size: 2.0rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .header-content {
+                justify-content: center; /* 手機版 Logo 居中 */
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .amulet-grid {
+                grid-template-columns: 1fr; /* 小螢幕強制單欄 */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <a id="top"></a> 
+
+    <header>
+        <div class="container header-content">
+            <a href="#top" class="logo">🦋 紅斑狼瘡（SLE）衛教專區</a>
+            <nav>
+                <ul>
+                    <li><a href="#section1">認識疾病</a></li>
+                    <li><a href="#section2">治療與照護</a></li>
+                    <li><a href="#section3">溫暖的支持</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="intro">
+        <div class="container">
+            <h1>您好，我是資深護理師，與您一起面對系統性紅斑狼瘡 (SLE)</h1>
+            <p>面對「系統性紅斑狼瘡」這個聽起來有點複雜的疾病，您心裡一定有很多問號和不安。請您放輕鬆，我們現在就像朋友聊天一樣，用最溫暖、最簡單的方式來認識它，並且一起找到照顧自己的最好方法。</p>
+        </div>
+    </div>
+
+    <section id="section1">
+        <div class="container">
+            <h2>一、 認識「紅斑狼瘡」（SLE）：身體裡的小衛兵迷路了</h2>
+
+            <h3>1. 這是什麼樣的病？</h3>
+            <p>您可以把我們的**「免疫系統」 想像成一群保護身體的 「小衛兵」**。這些衛兵本來應該砲口朝外，專門對付細菌、病毒這些壞蛋。但是，當您得了紅斑狼瘡（SLE）時，這些小衛兵不知道為什麼， **「調控失去平衡」** 了。他們開始**「迷路」**，把砲口轉向攻擊自己身體裡健康的細胞和器官。這種錯誤的攻擊，就會引起身體的慢性發炎 。這個病其實指的是一種**「自體免疫病」**，也就是自己的免疫系統攻擊自己。</p>
+
+            <h3>2. 誰比較容易得到？</h3>
+            <div class="info-card-grid">
+                <div class="info-card">
+                    <h4>🙋‍♀️ 年齡層</h4>
+                    <p>這個病比較喜歡找上 **年輕的女性**，通常是在 **15歲到 45歲之間**。</p>
+                </div>
+                <div class="info-card">
+                    <h4>📈 性別比例</h4>
+                    <p>女性發病的比例，比男性高很多，大約是 **7到 10個女性對 1個男性**。</p>
+                </div>
+            </div>
+
+            <h3>3. 身體哪裡會不舒服？</h3>
+            <p>紅斑狼瘡可能侵犯全身任何地方，所以每個人的症狀都很不一樣。</p>
+            <ul class="symptom-list">
+                <li><span class="symptom-icon">😴</span> **超級疲倦:** 很多病人會感到 **異常疲倦、虛弱**，尤其在病情比較活躍的時候。</li>
+                <li><span class="symptom-icon">🦋</span> **皮膚和陽光:** 臉頰和鼻樑可能會出現紅色的斑塊，很像**「蝴蝶」 的形狀**。而且，您的皮膚會對 **陽光非常敏感**。</li>
+                <li><span class="symptom-icon">🦴</span> **關節疼痛:** 您可能會覺得 **關節痛、紅腫或僵硬**，但通常**不會造成關節變形**。</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4>🚨 腎臟要小心：狼瘡腎炎</h4>
+                <p>大約每兩位紅斑狼瘡的病友中，就有一位會出現 **腎臟的併發症**，我們叫它「狼瘡腎炎」。這是比較嚴重的部分，如果不控制，可能會讓腎功能持續惡化，所以一定要特別注意，**乖乖治療**。</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="section2">
+        <div class="container">
+            <h2>二、 充滿希望的治療與照護</h2>
+
+            <div class="care-principle">
+                <p>雖然紅斑狼瘡是一種「慢性病」，需要長期抗戰，但請您不要灰心！醫學進步很快，有很多成功的治療經驗，**病人的十年存活率已經超過九成**。</p>
+                <p>💡 **治療目標：** 讓疾病維持在 **穩定狀態**， **減少對重要器官的傷害**，並且盡可能把藥物（特別是類固醇）的劑量降到最低。</p>
+            </div>
+
+            <h3>1. 治療的個人化與配合</h3>
+            <div class="key-treatment-note">
+                <p>**💊 長期吃藥是關鍵：** 治療不是三兩天的事，需要**長期配合**，才能讓病情穩定。請您一定要 **有耐心**，依照醫生的指示服藥， **千萬不要覺得症狀改善了就自己換藥或突然停藥**。</p>
+            </div>
+            
+            <h4 style="margin-top: 20px;">🌿 中西醫整合</h4>
+            <p>有些病友在西醫常規治療下，會搭配中藥來改善症狀，例如減輕疲倦、水腫或噁心嘔吐。但請注意，如果想用中草藥， **一定要跟您的主治醫師討論**，避免中西藥互相影響，造成肝腎負擔。</p>
+            
+            <h3>2. 日常生活中的「護身符」（自我照顧）</h3>
+            <p>其實，您每天的生活習慣，就是穩定病情最重要的「護身符」！</p>
+
+            <div class="amulet-grid">
+                <div class="amulet-card">
+                    <div class="amulet-header"><span class="amulet-icon">☀️</span> 超級防曬</div>
+                    <div class="amulet-body">
+                        <p>陽光是誘發狼瘡的兇手。務必避開陽光最強的時候（**早上 10點到下午 4點**）。</p>
+                        <p>出門前 30分鐘要擦 **防曬係數（SPF）15或以上** 的防曬乳。穿戴長袖衣物、長褲和帽子。</p>
+                        <p>**即使坐在室內靠近窗邊，也要防曬**。</p>
+                    </div>
+                </div>
+                <div class="amulet-card">
+                    <div class="amulet-header"><span class="amulet-icon">🛌</span> 充足休息</div>
+                    <div class="amulet-body">
+                        <p>身體感到疲勞時，請給自己足夠的休息。除了晚上睡飽，中午也可以小睡一下。</p>
+                        <p>⚠️ **注意：** **過多休息反而會讓肌肉無力、感到更累**。</p>
+                    </div>
+                </div>
+                <div class="amulet-card">
+                    <div class="amulet-header"><span class="amulet-icon">🏃‍♀️</span> 溫和運動</div>
+                    <div class="amulet-body">
+                        <p>選擇 **有節奏、強度不太高** 的運動，像是快走、游泳、騎腳踏車、太極拳。</p>
+                        <p>規律運動能讓血液循環更好，減少疲勞和憂鬱。</p>
+                        <p>⚠️ **注意：** **如果關節正在發炎腫痛，就不要做劇烈運動**。</p>
+                    </div>
+                </div>
+                <div class="amulet-card">
+                    <div class="amulet-header"><span class="amulet-icon">🥗</span> 健康飲食</div>
+                    <div class="amulet-body">
+                        <p>飲食要清淡均衡。</p>
+                        <p>如果服用「類固醇」，請注意要**少吃鹹和甜**的食物，避免體重增加或血壓上升。</p>
+                        <p>為了保護骨頭，記得多吃含 **鈣質和維他命 D** 的食物。</p>
+                        <p>因為免疫力可能比較低，請 **避免吃不乾淨或沒煮熟的食物**，預防感染。</p>
+                    </div>
+                </div>
+                <div class="amulet-card">
+                    <div class="amulet-header"><span class="amulet-icon">💖</span> 放鬆心情</div>
+                    <div class="amulet-body">
+                        <p>壓力和過度勞累可能讓病情復發。</p>
+                        <p>請允許自己不要事事完美，學會**「包容不完美」**。</p>
+                        <p>當您心裡有壓力時，可以找家人或朋友聊一聊。</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="section3">
+        <div class="container">
+            <h2>三、 溫暖的支持與希望</h2>
+
+            <p>我知道這是一條漫長的路，但您不是孤單一人。</p>
+
+            <ul class="support-system">
+                <li><span class="support-system-icon">👨‍⚕️</span> **家人和醫師是您的後盾：** 醫生會盡力為您規劃最合適的治療。家人是您重要的心靈支柱。</li>
+                <li><span class="support-system-icon">🤝</span> **加入病友團體：** 台灣有像**「思樂醫之友協會」**這樣的病友組織。在那裡，您可以遇到很多和您有相似經歷的「戰友」。他們可以分享實用經驗，給予您情緒上的支持，讓您感覺自己並不孤單。</li>
+                <li><span class="support-system-icon">✨</span> **保持希望：** 很多病友在穩定病情後，仍然可以過著精彩的生活，追求自己的目標。請相信，您一定可以和紅斑狼瘡**「和平共處」**。</li>
+            </ul>
+
+            <div class="final-message">
+                <h3>請記得，這不是絕症，而是需要耐心經營的慢性病。我們一起加油！</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 紅斑狼瘡衛教專區 | 資訊來源：資深護理師衛教內容</p>
+        </div>
+    </footer>
+
+</body>
+</html>
